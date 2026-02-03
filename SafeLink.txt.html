@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A Small Question</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(0,0,0,0.25);
+      padding: 35px 25px;
+      border-radius: 18px;
+      max-width: 380px;
+      width: 90%;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #34C759;
+      color: white;
+    }
+
+    #noBtn {
+      background: #FF3B30;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="content">
+    <h1>Do you want to know a secret?</h1>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const content = document.getElementById("content");
+
+    let scale = 1;
+
+    yesBtn.addEventListener("click", () => {
+      content.innerHTML = `
+        <h1>I love you my dulaar ❤️</h1>
+        <p>Always. No escape.</p>
+      `;
+    });
+
+    noBtn.addEventListener("click", () => {
+      scale += 0.25;
+      yesBtn.style.transform = `scale(${scale})`;
+    });
+  </script>
+
+</body>
+</html>

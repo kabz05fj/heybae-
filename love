@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A Tiny Question</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(0,0,0,0.25);
+      padding: 40px;
+      border-radius: 15px;
+      max-width: 400px;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #4CAF50;
+      color: white;
+    }
+
+    #noBtn {
+      background: #f44336;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="content">
+    <h1>Do you want to know a secret?</h1>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const content = document.getElementById("content");
+
+    let scale = 1;
+
+    yesBtn.addEventListener("click", () => {
+      content.innerHTML = `
+        <h1>I love you my dulaar ❤️</h1>
+        <p>And now you know the secret.</p>
+      `;
+    });
+
+    noBtn.addEventListener("click", () => {
+      scale += 0.2;
+      yesBtn.style.transform = `scale(${scale})`;
+    });
+  </script>
+
+</body>
+</html>
